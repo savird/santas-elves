@@ -1,0 +1,500 @@
+[
+  {
+    "evidence": null,
+    "limit": null,
+    "name": "spot ids unique",
+    "pass": true,
+    "stage": "inputs",
+    "value": 136
+  },
+  {
+    "evidence": {
+      "renormalized_on_load": []
+    },
+    "limit": 0,
+    "name": "normals unit length (after re-normalization)",
+    "pass": true,
+    "stage": "inputs",
+    "value": 0
+  },
+  {
+    "evidence": "IK output wrapped to (-pi, pi]; branch chosen nearest home",
+    "limit": null,
+    "name": "joints 4 and 6 carry +/-360 deg and are not limit-checked for wrap",
+    "pass": true,
+    "stage": "inputs",
+    "value": "J4,J6"
+  },
+  {
+    "evidence": {
+      "note": "q rounded to 1e-4 rad in results.json",
+      "unit": "mm",
+      "worst_spot": "XFR04"
+    },
+    "limit": 1,
+    "name": "FK error of chosen weld poses",
+    "pass": true,
+    "stage": "ik",
+    "value": 0.1203
+  },
+  {
+    "evidence": [],
+    "limit": 0,
+    "name": "weld poses within joint limits",
+    "pass": true,
+    "stage": "ik",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "spots": 31,
+      "unit": "mm"
+    },
+    "limit": 20,
+    "name": "R1 clearance at weld poses",
+    "pass": true,
+    "stage": "clearance",
+    "value": 33.5668
+  },
+  {
+    "evidence": {
+      "flagged_steps": 0,
+      "min_clearance_mm": 33.5668,
+      "sections": [],
+      "unit": "path sections needing a sampling planner"
+    },
+    "limit": 0,
+    "name": "R1 path clearance (conservative advancement, min step 0.1 deg)",
+    "pass": true,
+    "stage": "clearance",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "spots": 32,
+      "unit": "mm"
+    },
+    "limit": 20,
+    "name": "R2 clearance at weld poses",
+    "pass": true,
+    "stage": "clearance",
+    "value": 104.544
+  },
+  {
+    "evidence": {
+      "flagged_steps": 174,
+      "min_clearance_mm": -180,
+      "sections": [
+        {
+          "hit": "gun vs rocker_L",
+          "t0_s": 16.2379,
+          "t1_s": 16.6579,
+          "worst_mm": -150
+        },
+        {
+          "hit": "forearm vs rocker_L",
+          "t0_s": 21.9122,
+          "t1_s": 22.344,
+          "worst_mm": -180
+        }
+      ],
+      "unit": "path sections needing a sampling planner"
+    },
+    "limit": 0,
+    "name": "R2 path clearance (conservative advancement, min step 0.1 deg)",
+    "pass": false,
+    "stage": "clearance",
+    "value": 2
+  },
+  {
+    "evidence": {
+      "spots": 31,
+      "unit": "mm"
+    },
+    "limit": 20,
+    "name": "R3 clearance at weld poses",
+    "pass": true,
+    "stage": "clearance",
+    "value": 33.5668
+  },
+  {
+    "evidence": {
+      "flagged_steps": 0,
+      "min_clearance_mm": 33.5668,
+      "sections": [],
+      "unit": "path sections needing a sampling planner"
+    },
+    "limit": 0,
+    "name": "R3 path clearance (conservative advancement, min step 0.1 deg)",
+    "pass": true,
+    "stage": "clearance",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "spots": 32,
+      "unit": "mm"
+    },
+    "limit": 20,
+    "name": "R4 clearance at weld poses",
+    "pass": true,
+    "stage": "clearance",
+    "value": 104.544
+  },
+  {
+    "evidence": {
+      "flagged_steps": 174,
+      "min_clearance_mm": -180,
+      "sections": [
+        {
+          "hit": "forearm vs floor_pan",
+          "t0_s": 14.2281,
+          "t1_s": 14.6599,
+          "worst_mm": -180
+        },
+        {
+          "hit": "gun vs rocker_R",
+          "t0_s": 19.9142,
+          "t1_s": 20.3341,
+          "worst_mm": -150
+        }
+      ],
+      "unit": "path sections needing a sampling planner"
+    },
+    "limit": 0,
+    "name": "R4 path clearance (conservative advancement, min step 0.1 deg)",
+    "pass": false,
+    "stage": "clearance",
+    "value": 2
+  },
+  {
+    "evidence": {
+      "duplicates": [],
+      "missing": []
+    },
+    "limit": 126,
+    "name": "every reachable spot assigned exactly once",
+    "pass": true,
+    "stage": "allocation",
+    "value": 126
+  },
+  {
+    "evidence": [],
+    "limit": 0,
+    "name": "spots only on robots that reach them",
+    "pass": true,
+    "stage": "allocation",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "estimate_s": 31.9529,
+      "mip_rel_gap": 0.005
+    },
+    "limit": "Optimal",
+    "name": "MILP solver status",
+    "pass": true,
+    "stage": "allocation",
+    "value": "Optimal"
+  },
+  {
+    "evidence": [
+      {
+        "closest_miss_mm": 66.0577,
+        "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+        "reason": "collision",
+        "spot": "TNL01"
+      },
+      {
+        "closest_miss_mm": 66.0577,
+        "detail": "R1: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+        "reason": "collision",
+        "spot": "TNL02"
+      },
+      {
+        "closest_miss_mm": 66.0577,
+        "detail": "R1: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+        "reason": "collision",
+        "spot": "TNL03"
+      },
+      {
+        "closest_miss_mm": 66.0577,
+        "detail": "R2: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+        "reason": "collision",
+        "spot": "TNL04"
+      },
+      {
+        "closest_miss_mm": 66.0577,
+        "detail": "R2: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+        "reason": "collision",
+        "spot": "TNL05"
+      },
+      {
+        "closest_miss_mm": 66.0577,
+        "detail": "R3: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+        "reason": "collision",
+        "spot": "TNR01"
+      },
+      {
+        "closest_miss_mm": 66.0577,
+        "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+        "reason": "collision",
+        "spot": "TNR02"
+      },
+      {
+        "closest_miss_mm": 66.0577,
+        "detail": "R3: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+        "reason": "collision",
+        "spot": "TNR03"
+      },
+      {
+        "closest_miss_mm": 66.0577,
+        "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+        "reason": "collision",
+        "spot": "TNR04"
+      },
+      {
+        "closest_miss_mm": 66.0577,
+        "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+        "reason": "collision",
+        "spot": "TNR05"
+      }
+    ],
+    "limit": 0,
+    "name": "all spots reachable",
+    "pass": false,
+    "stage": "allocation",
+    "value": 10
+  },
+  {
+    "evidence": {
+      "closest_pair": "R1-R2",
+      "note": "exact capsule distances replace box zones for scheduling; grid cells are reported for interlock design",
+      "t_s": 16,
+      "unit": "mm (capsule surface to surface)"
+    },
+    "limit": 50,
+    "name": "no two robots within 50 mm at the same time",
+    "pass": true,
+    "stage": "zones",
+    "value": 53.2869
+  },
+  {
+    "evidence": null,
+    "limit": 0,
+    "name": "interference resolved by waits",
+    "pass": true,
+    "stage": "zones",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "cell_size_m": 0.5
+    },
+    "limit": null,
+    "name": "grid cells visited by more than one robot (interlock candidates)",
+    "pass": true,
+    "stage": "zones",
+    "value": 46
+  },
+  {
+    "evidence": {
+      "per_joint_pct": [
+        96.6164,
+        96.2508,
+        79.8031,
+        99.1436,
+        63.492,
+        48.8316
+      ]
+    },
+    "limit": 100,
+    "name": "R1 peak joint speed (% of limit)",
+    "pass": true,
+    "stage": "timing",
+    "value": 99.1436
+  },
+  {
+    "evidence": {
+      "note": "informational: rest-to-rest corners make finite differences overestimate; the profile itself is limited by construction",
+      "per_joint_pct": [
+        102.8343,
+        102.5521,
+        107.2023,
+        103.1383,
+        104.5122,
+        67.4238
+      ]
+    },
+    "limit": 100,
+    "name": "R1 peak joint acceleration (% of limit, finite-difference estimate)",
+    "pass": true,
+    "stage": "timing",
+    "value": 107.2023
+  },
+  {
+    "evidence": {
+      "per_joint_pct": [
+        69.266,
+        91.4581,
+        88.0272,
+        99.1436,
+        66.8643,
+        97.9463
+      ]
+    },
+    "limit": 100,
+    "name": "R2 peak joint speed (% of limit)",
+    "pass": true,
+    "stage": "timing",
+    "value": 99.1436
+  },
+  {
+    "evidence": {
+      "note": "informational: rest-to-rest corners make finite differences overestimate; the profile itself is limited by construction",
+      "per_joint_pct": [
+        99.6505,
+        101.0221,
+        104.9158,
+        104.4294,
+        98.8054,
+        101.3274
+      ]
+    },
+    "limit": 100,
+    "name": "R2 peak joint acceleration (% of limit, finite-difference estimate)",
+    "pass": true,
+    "stage": "timing",
+    "value": 104.9158
+  },
+  {
+    "evidence": {
+      "per_joint_pct": [
+        96.6164,
+        96.2508,
+        79.8031,
+        99.1436,
+        63.492,
+        48.8316
+      ]
+    },
+    "limit": 100,
+    "name": "R3 peak joint speed (% of limit)",
+    "pass": true,
+    "stage": "timing",
+    "value": 99.1436
+  },
+  {
+    "evidence": {
+      "note": "informational: rest-to-rest corners make finite differences overestimate; the profile itself is limited by construction",
+      "per_joint_pct": [
+        102.8343,
+        102.5521,
+        107.2023,
+        103.1383,
+        104.5122,
+        67.4238
+      ]
+    },
+    "limit": 100,
+    "name": "R3 peak joint acceleration (% of limit, finite-difference estimate)",
+    "pass": true,
+    "stage": "timing",
+    "value": 107.2023
+  },
+  {
+    "evidence": {
+      "per_joint_pct": [
+        69.266,
+        91.4581,
+        88.0272,
+        99.1436,
+        66.2879,
+        97.9463
+      ]
+    },
+    "limit": 100,
+    "name": "R4 peak joint speed (% of limit)",
+    "pass": true,
+    "stage": "timing",
+    "value": 99.1436
+  },
+  {
+    "evidence": {
+      "note": "informational: rest-to-rest corners make finite differences overestimate; the profile itself is limited by construction",
+      "per_joint_pct": [
+        99.6505,
+        101.0221,
+        104.7174,
+        104.4294,
+        98.0784,
+        101.3253
+      ]
+    },
+    "limit": 100,
+    "name": "R4 peak joint acceleration (% of limit, finite-difference estimate)",
+    "pass": true,
+    "stage": "timing",
+    "value": 104.7174
+  },
+  {
+    "evidence": {
+      "travel_s": 11.0863,
+      "wait_s": 0.6,
+      "weld_s": 24.721
+    },
+    "limit": 42,
+    "name": "R1 cycle time vs takt - transfer",
+    "pass": true,
+    "stage": "takt",
+    "value": 36.4073
+  },
+  {
+    "evidence": {
+      "travel_s": 12.4058,
+      "wait_s": 0,
+      "weld_s": 24.1663
+    },
+    "limit": 42,
+    "name": "R2 cycle time vs takt - transfer",
+    "pass": true,
+    "stage": "takt",
+    "value": 36.5721
+  },
+  {
+    "evidence": {
+      "travel_s": 11.0863,
+      "wait_s": 0,
+      "weld_s": 24.721
+    },
+    "limit": 42,
+    "name": "R3 cycle time vs takt - transfer",
+    "pass": true,
+    "stage": "takt",
+    "value": 35.8073
+  },
+  {
+    "evidence": {
+      "travel_s": 12.4058,
+      "wait_s": 0,
+      "weld_s": 24.1663
+    },
+    "limit": 42,
+    "name": "R4 cycle time vs takt - transfer",
+    "pass": true,
+    "stage": "takt",
+    "value": 36.5721
+  },
+  {
+    "evidence": {
+      "lower_bound_s": 31.6053,
+      "moves_kept": 2,
+      "moves_tried": 16
+    },
+    "limit": 42,
+    "name": "station verdict",
+    "pass": true,
+    "stage": "takt",
+    "value": 36.5721
+  }
+]

@@ -218,13 +218,22 @@ export function capsules(r: PlacedRobot, q: Q): Capsule[] {
   const rad = r.model.link_radii_m;
   // the gun capsule's surface stops `throat_m` back from the TCP along the approach axis: the throat
   // that straddles the sheet flange is not collision-checked (labelled simplification)
-  const gunR = Math.max(rad.wrist, r.inst.tool.radius_m);
-  const gunEnd = sub(f.tip.p, scale(col(f.tip.R, 2), r.inst.tool.throat_m + gunR));
-  return [
+  const tool = r.inst.tool;
+  const gunR = Math.max(rad.wrist, tool.radius_m);
+  const z = col(f.tip.R, 2);
+  const arm: Capsule[] = [
     { name: "base", a: j[0], b: j[1], r: rad.base },
     { name: "upper_arm", a: j[1], b: j[2], r: rad.upper_arm },
     { name: "forearm", a: j[2], b: j[3], r: rad.forearm },
-    { name: "gun", a: j[3], b: gunEnd, r: gunR },
+  ];
+  if (!tool.jaw) return [...arm, { name: "gun", a: j[3], b: sub(f.tip.p, scale(z, tool.throat_m + gunR)), r: gunR }];
+  // gun body ends (surface) at throat + jaw length behind the TCP; the jaw runs from there to the throat
+  const { radius_m: jr, length_m: jl } = tool.jaw;
+  const off = scale(col(f.tip.R, 0), tool.jaw.offset_m ?? 0);
+  return [
+    ...arm,
+    { name: "gun", a: j[3], b: sub(f.tip.p, scale(z, tool.throat_m + jl + gunR)), r: gunR },
+    { name: "jaw", a: add(sub(f.tip.p, scale(z, tool.throat_m + jl)), off), b: add(sub(f.tip.p, scale(z, tool.throat_m + jr)), off), r: jr },
   ];
 }
 

@@ -12,7 +12,8 @@
   },
   "license": "MIT",
   "dependencies": {
-    "highs": "^1.16.0"
+    "highs": "^1.16.0",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

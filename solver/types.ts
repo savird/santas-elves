@@ -93,6 +93,13 @@ export interface Tool {
   open_s: number;
   /** Free-text provenance, e.g. "ASSUMPTION: generic servo C-gun". */
   source?: string;
+  /**
+   * Optional slimmer jaw: the last `length_m` of the gun before the throat is a capsule of
+   * `radius_m` instead of the gun-body radius, its axis shifted `offset_m` sideways (along the TCP
+   * x-axis) from the electrode axis, as on a C-gun whose jaw arm runs beside the electrode.
+   * Absent: the gun is one capsule (v1 behaviour).
+   */
+  jaw?: { radius_m: number; length_m: number; offset_m?: number };
 }
 
 export interface RobotInstance {

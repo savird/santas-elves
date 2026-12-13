@@ -100,6 +100,13 @@ export function loadCell(raw: unknown, file = "cell"): Loaded<Cell> {
         needVec3(r.tool.tcp, "p_m", `${where}.tool.tcp`, problems);
         needVec3(r.tool.tcp, "rpy_rad", `${where}.tool.tcp`, problems);
         for (const key of ["radius_m", "throat_m", "close_s", "open_s"]) needNum(r.tool, key, `${where}.tool`, problems, 0);
+        if (r.tool.jaw !== undefined) {
+          const j = r.tool.jaw as Record<string, unknown>;
+          needNum(j, "radius_m", `${where}.tool.jaw`, problems, 0.005);
+          needNum(j, "length_m", `${where}.tool.jaw`, problems, 0);
+          if (j.offset_m !== undefined) needNum(j, "offset_m", `${where}.tool.jaw`, problems, 0);
+          if (typeof j.radius_m === "number" && typeof j.length_m === "number" && j.length_m <= j.radius_m) problems.push(`${where}.tool.jaw.length_m must exceed jaw.radius_m`);
+        }
       }
     });
   }
